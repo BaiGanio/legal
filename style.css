@@ -1,0 +1,104 @@
+/* BaiGanio Account legal pages. Colours and fonts follow the Keycloak login theme and
+   Account Console (design "H2", keycloak repo themes/baiganio). Fonts are local copies (SIL OFL 1.1,
+   see fonts/OFL-*.txt). No JavaScript, no external requests. */
+
+@font-face { font-family: "Marcellus"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/marcellus-latin.woff2") format("woff2"); }
+@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("fonts/albert-sans-latin.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --bg-slate: #2b333f;
+  --bg-gold: #d9a441;
+  --bg-gold-text: #e2b75e;
+  --bg-gold-line: rgba(217, 164, 65, .3);
+
+  /* Light (the Account Console light colours). */
+  --page: #f7f5f0;
+  --ink: #1f242c;
+  --muted: #5a6270;
+  --line: #ddd8cc;
+  --link: #8a6420;
+  --link-hover: #6e4f18;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark (the Account Console and login colours). */
+    --page: #20262f;
+    --ink: #f1eee6;
+    --muted: #a9b0ba;
+    --line: #3a4350;
+    --link: #e2b75e;
+    --link-hover: #e6b65a;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.65 "Albert Sans", system-ui, sans-serif;
+}
+
+/* Top bar: slate with the gold word mark, like the login page. */
+.site-header {
+  background: var(--bg-slate);
+  border-bottom: 1px solid var(--bg-gold-line);
+}
+.site-header a {
+  display: block;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  font-family: "Marcellus", Georgia, serif;
+  font-size: 1.4rem;
+  letter-spacing: .02em;
+  line-height: 1.2;
+  color: var(--bg-gold-text);
+  text-decoration: none;
+}
+.site-header a:hover { color: var(--bg-gold-text); }
+
+main, .site-footer > p {
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+main { padding-top: 2.5rem; padding-bottom: 1rem; }
+
+h1, h2 { font-family: "Marcellus", Georgia, serif; font-weight: 400; letter-spacing: .01em; }
+h1 { font-size: 2.5rem; line-height: 1.1; margin: 0 0 .4rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.5rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.version { color: var(--muted); margin: 0 0 2rem; }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--link-hover); }
+a:focus-visible { outline: 2px solid var(--bg-gold); outline-offset: 2px; border-radius: 2px; }
+strong { font-weight: 600; }
+ul { padding-left: 1.25rem; }
+li + li { margin-top: .25rem; }
+
+table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; border-bottom: 2px solid var(--bg-gold); }
+@media (max-width: 36rem) {
+  h1 { font-size: 2rem; }
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tr { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+  td { border: 0; padding: .1rem 0; }
+  td:first-child { font-weight: 600; }
+}
+
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.site-footer > p { padding-top: 1rem; padding-bottom: 2rem; margin-top: 0; margin-bottom: 0; }
