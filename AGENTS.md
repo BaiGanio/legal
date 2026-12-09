@@ -7,6 +7,9 @@ at `https://baiganio.github.io/legal/`. Public repo: never commit a secret or a 
 
 - A change to the terms or the privacy notice bumps the version line on the page.
 - No scripts, trackers or external fonts on the pages.
+- **Commits.** After each code or file change, give the developer a proposed commit message.
+  The developer reviews the change and commits it if they agree. Never commit or push
+  unless the developer asks for it.
 - **Platform contract.** This repo is part of the BaiGanio platform (BGAPI, Keycloak,
   the websites). `docs/briefs/<plan>.md` (one file per platform plan, e.g.
   `docs/briefs/accounts.md`) holds a contract other repos depend on: endpoints,
